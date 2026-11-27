@@ -8,7 +8,7 @@ import time
 import mujoco
 import numpy as np
 
-from mjfit.assembly import Assembly
+from mjfit import Assembly
 
 
 MODULE, WIDTH = 0.003, 0.008
@@ -32,22 +32,21 @@ def scene(case):
     dt = 0.00025 if case.endswith('_half') else 0.0005
     s = Assembly(timestep=dt)
     x = CENTER if planetary else 0.
-    phase = math.pi / RING if 'locked' in case else 0.
+    phase_deg = 180. / RING if 'locked' in case else 0.
     gear_size = dict(module=MODULE, face_width=WIDTH)
     if planetary:
         s.spur(s.body('sun', pos=(0, 0, SEAT)), teeth=SUN, **gear_size)
         s.ring(s.body('ring', pos=(0, 0, SEAT)), teeth=RING, module=MODULE,
-               face_width=WIDTH, phase=phase)
+               face_width=WIDTH, phase=phase_deg)
     diameter = 0.0116 if case == 'shaft_large' else JOURNAL
     bevel = 0. if case == 'shaft_sharp' else CHAMFER
     s.shaft(s.body('post', pos=(x, 0, 0)), diameter=diameter, length=LENGTH,
             chamfer=bevel, seat_diameter=0.019, seat_thickness=0.003)
     offset = OFFSET if case in ('shaft_sharp', 'shaft_chamfer') else 0.
-    body = s.body('planet', pos=(x + offset, 0, START), joint='free')
+    quat = ((math.cos(ALIGNED / 2), 0., 0., math.sin(ALIGNED / 2))
+            if case == 'planet_aligned' else None)
     # The holder balances the known weight, separately from its limited feed force.
-    body.set('gravcomp', '1')
-    if case == 'planet_aligned':
-        body.set('quat', f'{math.cos(ALIGNED / 2)} 0 0 {math.sin(ALIGNED / 2)}')
+    body = s.body('planet', pos=(x + offset, 0, START), quat=quat, joint='free', gravcomp=1.0)
     s.spur(body, teeth=PLANET, bore_diameter=BORE, bore_chamfer=bevel, **gear_size)
     return s.xml()
 
@@ -75,32 +74,38 @@ def _check_outcome(case, trace, duration):
     checks = {}
     blocked = case in ('shaft_sharp', 'shaft_large') or 'locked' in case
     if blocked:
-        checks.update(arrest_above_seat=all(r['z_m'] > SEAT + .004 for r in settled),
-                      loaded_obstruction=all(r['fz_N'] < -.25 and r['seat_N'] < .01 and
-                                             sum(r[g + '_N'] for g in GROUPS[1:]) > .2 for r in settled))
+        checks.update(
+            arrest_above_seat=all(r['z_m'] > SEAT + .004 for r in settled),
+            loaded_obstruction=all(r['fz_N'] < -.25 and r['seat_N'] < .01
+                                   and sum(r[g + '_N'] for g in GROUPS[1:]) > .2
+                                   for r in settled),
+        )
     else:
-        checks.update(seat_support=all(abs(r['z_m']-SEAT) < 30e-6 and r['seat_N'] > .1 for r in settled),
-                      journal_engaged=all(r['depth_m'] > LENGTH - 30e-6 and
-                                          r['lateral_m'] + WIDTH/2*math.tan(r['tilt_rad']) < .000114
-                                          and r['tilt_rad'] < .003 for r in settled))
+        checks.update(
+            seat_support=all(abs(r['z_m'] - SEAT) < 30e-6 and r['seat_N'] > .1 for r in settled),
+            journal_engaged=all(r['depth_m'] > LENGTH - 30e-6
+                                and r['lateral_m'] + WIDTH / 2 * math.tan(r['tilt_rad']) < .000114
+                                and r['tilt_rad'] < .003 for r in settled),
+        )
         if case.startswith('planet'):
             # Tilt subtracts the worst axial displacement of either tooth tip.
-            overlap = min(WIDTH - abs(r['z_m']-SEAT) - .030*math.sin(r['tilt_rad']) for r in settled)
+            overlap = min(WIDTH - abs(r['z_m'] - SEAT) - .030 * math.sin(r['tilt_rad'])
+                          for r in settled)
             phase_limit = 2 * math.pi * (.5 - .48) + .01
             checks.update(both_meshes_in_phase=all(max(r['sun_phase_rad'], r['ring_phase_rad'])
                                                    < phase_limit for r in settled),
                           full_tooth_overlap=overlap > WIDTH - .00013)
     if 'correct' in case or 'locked' in case:
         checks['initial_tooth_block'] = all(r['z_m'] >= SEAT + WIDTH - .00010 and r['fz_N'] < -.25
-                                           and r['sun_N'] + r['ring_N'] > .2 for r in stalled)
+                                            and r['sun_N'] + r['ring_N'] > .2 for r in stalled)
         if 'locked' in case:
             checks['obstruction_changes_mesh'] = (all(r['sun_N'] > .2 for r in stalled)
                                                   and all(r['ring_N'] > .2 for r in settled))
         else:
             checks['both_faces_obstruct_entry'] = all(min(r['sun_N'], r['ring_N']) > .1
-                                                     for r in stalled)
-        checks['unloaded_before_turn'] = any(r['z_m'] > SEAT + WIDTH + .0003 and
-                                             r['sun_N'] + r['ring_N'] < .01
+                                                      for r in stalled)
+        checks['unloaded_before_turn'] = any(r['z_m'] > SEAT + WIDTH + .0003
+                                             and r['sun_N'] + r['ring_N'] < .01
                                              for r in trace if 1.32 <= r['t_s'] < 1.40)
         checks['rotation_reached'] = abs(settled[-1]['yaw_rad'] - ALIGNED) < .01
     return checks
@@ -120,6 +125,8 @@ def run(case, out_dir):
     post_x = CENTER if planetary else 0.
     labels = np.full(m.ngeom, -1)
     for i in range(m.ngeom):
+        if not (m.geom_contype[i] or m.geom_conaffinity[i]):
+            continue
         body = m.body(m.geom_bodyid[i]).name
         if body == 'post':
             labels[i] = GROUPS.index('seat' if m.geom(i).name == 'post_seat' else 'shaft')
@@ -171,15 +178,21 @@ def run(case, out_dir):
                 mujoco.mj_contactForce(m, d, j, wrench)
                 normal[group] += wrench[0]
         azimuth = math.atan2(xyz[1], xyz[0]) if planetary else 0.
+        step_pen = max(0., -float(d.contact.dist.min())) if d.ncon else 0.
         row = dict(t_s=t, x_m=xyz[0], y_m=xyz[1], z_m=xyz[2], yaw_rad=yaw, tilt_rad=tilt,
-                   depth_m=LENGTH - (xyz[2] - WIDTH / 2), lateral_m=math.hypot(xyz[0]-post_x, xyz[1]),
+                   depth_m=LENGTH - (xyz[2] - WIDTH / 2),
+                   lateral_m=math.hypot(xyz[0] - post_x, xyz[1]),
                    z_ref_m=z_target, yaw_ref_rad=yaw_target, fx_N=force[0], fy_N=force[1],
-                   fz_N=force[2], tx_Nm=torque_local[0], ty_Nm=torque_local[1], tz_Nm=torque_local[2],
-                   ncon=d.ncon, nefc=d.nefc, penetration_m=max(0., -d.contact.dist.min()) if d.ncon else 0.)
+                   fz_N=force[2], tx_Nm=torque_local[0], ty_Nm=torque_local[1],
+                   tz_Nm=torque_local[2], ncon=d.ncon, nefc=d.nefc, penetration_m=step_pen)
         row.update({name + '_N': value for name, value in zip(GROUPS, normal)})
         if planetary:
-            row['sun_phase_rad'] = _phase_error(SUN * azimuth + PLANET * (azimuth + math.pi - yaw))
-            row['ring_phase_rad'] = _phase_error(RING * (azimuth - ring_phase) - PLANET * (azimuth - yaw))
+            row['sun_phase_rad'] = _phase_error(
+                SUN * azimuth + PLANET * (azimuth + math.pi - yaw)
+            )
+            row['ring_phase_rad'] = _phase_error(
+                RING * (azimuth - ring_phase) - PLANET * (azimuth - yaw)
+            )
         trace.append(row)
 
     with (out_dir / f'{case}.csv').open('w', newline='') as f:
@@ -191,11 +204,13 @@ def run(case, out_dir):
                   warning_free=all(w.number == 0 for w in d.warning),
                   penetration_below_20um=penetration < 20e-6)
     before_recovery = [row for row in trace if .80 <= row['t_s'] < .90]
-    return dict(passed=bool(all(checks.values())), checks={k: bool(v) for k, v in checks.items()},
+    return dict(passed=bool(all(checks.values())),
+                checks={k: bool(v) for k, v in checks.items()},
                 trace=f'{case}.csv', timestep_s=dt, steps=steps, sim_s=d.time,
                 cpu_us_per_step=cpu * 1e6 / steps, peak_contacts=peak_contacts,
                 peak_constraints=peak_constraints, peak_arena_bytes=d.maxuse_arena,
                 arena_bytes=m.narena, warnings=[w.number for w in d.warning],
                 initial_ncon=initial_ncon, mass_kg=m.body_mass[planet],
-                peak_penetration_m=penetration, pre_correction=before_recovery[-1] if recovery else None,
+                peak_penetration_m=penetration,
+                pre_correction=before_recovery[-1] if recovery else None,
                 final=trace[-1])

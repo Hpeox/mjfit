@@ -4,4 +4,5 @@ from examples.assembly import geometry
 
 def test_compiled_gear_and_journal_geometry(tmp_path):
     result = geometry.run(tmp_path)
-    assert result['passed'], [name for name, check in result['checks'].items() if not check['passed']]
+    failed = [name for name, check in result['checks'].items() if not check['passed']]
+    assert result['passed'], failed

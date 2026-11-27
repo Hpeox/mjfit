@@ -29,7 +29,8 @@ def main():
         else:
             result = insertion.run(case, args.out)
         results[case] = result
-        (args.out / (case + '.result.json')).write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+        out_json = args.out / f'{case}.result.json'
+        out_json.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     print(f"{sum(r['passed'] for r in results.values())}/{len(results)} cases passed in {args.out}")
     return int(not all(r['passed'] for r in results.values()))
 

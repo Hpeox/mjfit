@@ -145,12 +145,32 @@
         "expected_material": true,
         "measured_material": true
       },
-      "shaft_axis_below_base": {
+      "shaft_seat_below_base": {
+        "passed": true,
+        "point_m": [
+          0.007,
+          0.0,
+          -2e-05
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "shaft_seat_clear_above_face": {
+        "passed": true,
+        "point_m": [
+          0.007,
+          0.0,
+          2e-05
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "shaft_seat_clear_below_bottom": {
         "passed": true,
         "point_m": [
           0.0,
           0.0,
-          -2e-05
+          -0.00302
         ],
         "expected_material": false,
         "measured_material": false
@@ -210,6 +230,30 @@
         ],
         "z_m": 0.0117
       },
+      "shaft_seat": {
+        "passed": true,
+        "nominal_radius_m": 0.0095,
+        "min_radius_m": 0.009500048828125,
+        "max_radius_m": 0.009500048828125,
+        "allowed_radius_m": [
+          0.0094997,
+          0.0095003
+        ],
+        "z_m": -0.0015
+      },
+      "geom_groups": {
+        "passed": true,
+        "visual_geoms": {
+          "ring": 1,
+          "planet": 1,
+          "shaft": 2
+        },
+        "collision_geoms": {
+          "ring": 648,
+          "planet": 124,
+          "shaft": 2
+        }
+      },
       "invalid_inputs": {
         "passed": true,
         "outcomes": [
@@ -223,6 +267,17 @@
             },
             "passed": true,
             "error": "face_width, rim and density must be positive."
+          },
+          {
+            "kind": "ring",
+            "parameters": {
+              "teeth": 54,
+              "module": 0.003,
+              "face_width": 0.008,
+              "rim": true
+            },
+            "passed": true,
+            "error": "Ring parameters must be finite numbers."
           },
           {
             "kind": "spur",
@@ -256,6 +311,17 @@
             },
             "passed": true,
             "error": "chamfer must be nonnegative and smaller than length and shaft apothem."
+          },
+          {
+            "kind": "shaft",
+            "parameters": {
+              "diameter": 0.01,
+              "length": 0.012,
+              "seat_diameter": 0.01,
+              "seat_thickness": 0.003
+            },
+            "passed": true,
+            "error": "the seat must be wider than the shaft and have positive thickness"
           }
         ]
       },
@@ -303,19 +369,25 @@
       },
       "shaft_mass": {
         "passed": true,
-        "collision_geom_count": 1,
-        "mass_kg": 0.007301247815387001,
-        "mass_from_collision_solids_kg": 0.007301247815283893,
+        "collision_geom_count": 2,
+        "mass_kg": 0.013935820260870604,
+        "mass_from_collision_solids_kg": 0.013935820260767496,
         "principal_inertia_kg_m2": [
-          1.3205148356925323e-07,
-          1.3205148362383347e-07,
-          9.07212657261408e-08
+          4.80495179634424e-07,
+          4.804951795798437e-07,
+          3.9010634732858846e-07
         ],
         "center_m": [
-          1.601698991628532e-11,
-          -1.2513128540725432e-19,
-          0.005966384978506429
+          8.391613155611125e-12,
+          -6.555871897842684e-20,
+          0.0024117845948561888
         ]
+      },
+      "composition_and_export": {
+        "passed": true,
+        "standalone_false_no_option": true,
+        "grid_bodies": 3,
+        "obj_export_masses_match": true
       },
       "body_joints": {
         "passed": true,
@@ -344,7 +416,7 @@
     "timestep_s": 0.0005,
     "steps": 1800,
     "sim_s": 0.8999999999999563,
-    "cpu_us_per_step": 177.23942055555472,
+    "cpu_us_per_step": 172.8261855555583,
     "peak_contacts": 424,
     "peak_constraints": 1696,
     "peak_arena_bytes": 879956,
@@ -410,7 +482,7 @@
     "timestep_s": 0.0005,
     "steps": 4800,
     "sim_s": 2.399999999999969,
-    "cpu_us_per_step": 163.3314706250036,
+    "cpu_us_per_step": 160.9019645833304,
     "peak_contacts": 424,
     "peak_constraints": 1696,
     "peak_arena_bytes": 879956,
@@ -502,7 +574,7 @@
     "timestep_s": 0.00025,
     "steps": 9600,
     "sim_s": 2.4000000000000297,
-    "cpu_us_per_step": 163.70603947916433,
+    "cpu_us_per_step": 160.48514697916664,
     "peak_contacts": 424,
     "peak_constraints": 1696,
     "peak_arena_bytes": 879956,
@@ -592,7 +664,7 @@
     "timestep_s": 0.0005,
     "steps": 4800,
     "sim_s": 2.399999999999969,
-    "cpu_us_per_step": 114.29099583332908,
+    "cpu_us_per_step": 109.90524145833115,
     "peak_contacts": 93,
     "peak_constraints": 372,
     "peak_arena_bytes": 194124,
@@ -682,7 +754,7 @@
     "timestep_s": 0.00025,
     "steps": 9600,
     "sim_s": 2.4000000000000297,
-    "cpu_us_per_step": 113.63787624999954,
+    "cpu_us_per_step": 110.26771125000427,
     "peak_contacts": 93,
     "peak_constraints": 372,
     "peak_arena_bytes": 194124,
@@ -768,7 +840,7 @@
     "timestep_s": 0.0005,
     "steps": 1800,
     "sim_s": 0.8999999999999563,
-    "cpu_us_per_step": 149.54808722222367,
+    "cpu_us_per_step": 148.11385055555465,
     "peak_contacts": 424,
     "peak_constraints": 1696,
     "peak_arena_bytes": 879956,
@@ -826,7 +898,7 @@
     "timestep_s": 0.0005,
     "steps": 1800,
     "sim_s": 0.8999999999999563,
-    "cpu_us_per_step": 180.88137277777867,
+    "cpu_us_per_step": 175.72998111111116,
     "peak_contacts": 428,
     "peak_constraints": 1712,
     "peak_arena_bytes": 888244,
@@ -884,7 +956,7 @@
     "timestep_s": 0.0005,
     "steps": 1800,
     "sim_s": 0.8999999999999563,
-    "cpu_us_per_step": 152.61792888888982,
+    "cpu_us_per_step": 145.20427611111066,
     "peak_contacts": 424,
     "peak_constraints": 1696,
     "peak_arena_bytes": 879956,
@@ -942,7 +1014,7 @@
     "timestep_s": 0.0005,
     "steps": 1800,
     "sim_s": 0.8999999999999563,
-    "cpu_us_per_step": 28.90199055555801,
+    "cpu_us_per_step": 28.48481611110608,
     "peak_contacts": 182,
     "peak_constraints": 728,
     "peak_arena_bytes": 378532,
@@ -1023,6 +1095,6 @@
     "warnings": 0,
     "timestep_s": 0.0005,
     "simulated_s": 1.9999999999998352,
-    "mean_cpu_us_per_step": 30.083801500000146
+    "mean_cpu_us_per_step": 29.058326249999656
   }
 }

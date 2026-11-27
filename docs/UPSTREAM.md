@@ -24,14 +24,14 @@ The repository retains the upstream [MIT license and copyright notice](../LICENS
 Fetch the public PRs into local tracking refs and inspect their common ancestor and merge preview.
 
 ```bash
-git fetch --no-tags origin \
-  refs/pull/3/head:refs/remotes/origin/pr/3 \
-  refs/pull/5/head:refs/remotes/origin/pr/5 \
-  refs/pull/6/head:refs/remotes/origin/pr/6
-git merge-base origin/pr/5 origin/pr/6
-git merge-tree 5833f465896e1e06bc4be4f003be847f5183a4db origin/pr/3 origin/pr/6
+git fetch --no-tags upstream \
+  refs/pull/3/head:refs/remotes/upstream/pr/3 \
+  refs/pull/5/head:refs/remotes/upstream/pr/5 \
+  refs/pull/6/head:refs/remotes/upstream/pr/6
+git merge-base upstream/pr/5 upstream/pr/6
+git merge-tree 5833f465896e1e06bc4be4f003be847f5183a4db upstream/pr/3 upstream/pr/6
 ```
 
 ## Local delivery revisions
 
-The geometry integration commit is `8961f4ceabe35b3b11f54c9a6f85295228476fd0`. The final implementation and acceptance runner commit is `06705429ff88171a204aeafe95c7f862ef1798dc`. The local annotated tag `planetary-assembly-v1` identifies the complete delivery, including the documentation. Use `git rev-parse 'planetary-assembly-v1^{}'` to print the delivery commit SHA.
+The geometry integration commit is `8961f4ceabe35b3b11f54c9a6f85295228476fd0`, the acceptance runner commit is `06705429ff88171a204aeafe95c7f862ef1798dc`, and the initial documentation commit is `40176fcc78430fbd1c87432a084a95038b3ba84d`, followed by a post-review refinement unifying top-level `mjfit.Assembly` export, `standalone=False` composition, degree-based `phase`, visual/collision geom groups, and shoulder geometry checks. The local annotated tag `planetary-assembly-v1` identifies the complete delivery (`git rev-parse 'planetary-assembly-v1^{}'`).

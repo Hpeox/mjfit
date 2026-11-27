@@ -8,6 +8,7 @@ MuJoCo collides the parts natively while their clearances stay exact::
     xml = mjfit.thread(major_diameter=0.010, pitch=0.0015)
     xml = mjfit.gear(teeth=(18, 24))
     xml = mjfit.build('usb_c')         # a bundled config, a YAML path, or a dict
+    scene = mjfit.Assembly()           # compose rings, bored gears, and shafts
 """
 from __future__ import annotations
 
@@ -20,10 +21,11 @@ from ._peg import peg
 from ._sample import sample_peg, sample_pegs
 from ._scene import grid
 from ._thread import THREAD_FORMS, thread, thread_profile
+from .assembly import Assembly
 
 __version__ = '0.1.0'
-__all__ = ['peg', 'thread', 'gear', 'build', 'load', 'configs', 'sample_peg', 'sample_pegs',
-           'grid', 'shapes', 'thread_profile', 'THREAD_FORMS']
+__all__ = ['Assembly', 'peg', 'thread', 'gear', 'build', 'load', 'configs', 'sample_peg',
+           'sample_pegs', 'grid', 'shapes', 'thread_profile', 'THREAD_FORMS']
 
 GENERATORS = {'peg': peg, 'thread': thread, 'gear': gear}
 

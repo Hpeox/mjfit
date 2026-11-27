@@ -47,7 +47,7 @@ The first full matrix ran 8/11. In the first square-edge control the gripper yie
 
 ## Final state
 
-The three separate subagent assignments used GPT-6.2 Astra for ring physics and mount geometry, and GPT-6.2 Sol for provenance and independent evidence review. The integrated geometry and validation code are recorded in `8961f4c` and `0670542`. The public API is `mjfit.assembly.Assembly`. The [assembly guide](docs/ASSEMBLY_GUIDE.md) includes geometry conventions, limits and an example. [Upstream provenance](docs/UPSTREAM.md) records PR heads and dependencies.
+The three separate subagent assignments used GPT-6.2 Astra for ring physics and mount geometry, and GPT-6.2 Sol for provenance and independent evidence review. The integrated geometry and validation code are recorded in `8961f4c` and `0670542`, with post-review API/group unification on top of `40176fc`. The public API is `mjfit.Assembly` (`mjfit.assembly.Assembly`). The [assembly guide](docs/ASSEMBLY_GUIDE.md) includes geometry conventions, limits and an example. [Upstream provenance](docs/UPSTREAM.md) records PR heads and dependencies.
 
 The common holder revision passed 11/11. Independent inspection of the contact traces motivated two additional checks on the same trajectories, identifying both load-bearing parts before correction and the ring as the final blocker for incompatible clocking. The final runner passed all cases including those checks. The raw output directory is `artifacts/final/`; a ready-to-load nominal scene is `artifacts/planet.xml`. The exported scene compiled at 10° yaw, 18 mm center height, six free DOFs and zero initial contacts.
 

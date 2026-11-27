@@ -44,6 +44,8 @@ held by a gripper as in the paper's gear meshing task, is not affected.
 
 - The tooth outline is an involute approximation with an unfilleted root, not a
   manufacturing-grade CAD gear.
-- Only external spur gears; no helical, bevel, or internal gears.
+- `mjfit.gear` builds hinged external spur gears (no helical or bevel gears). For
+  internal ring gears, bored spur gears, chamfered mounting shafts, and fixed/hinged/free
+  scene composition, use `mjfit.Assembly` ([assembly guide](ASSEMBLY_GUIDE.md)).
 - Torque passes between the gears through tooth contact alone; no gear constraint is
   added.

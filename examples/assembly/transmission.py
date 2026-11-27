@@ -10,7 +10,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from mjfit.assembly import Assembly
+from mjfit import Assembly
 
 
 PINION, RING = 18, 54
@@ -23,14 +23,14 @@ def _model():
     scene = Assembly(timestep=DT, friction=0., condim=1, solver='PGS')
     distance = MODULE * (RING - PINION) / 2
     params = dict(module=MODULE, face_width=WIDTH, tooth_width=TOOTH_WIDTH)
-    pinion = scene.body('pinion', pos=(distance, 0., 0.), joint='hinge')
-    ring = scene.body('ring', joint='hinge')
-    scene.spur(pinion, teeth=PINION, phase=math.pi / PINION, **params)
+    pinion = scene.body('pinion', pos=(distance, 0., 0.), joint='hinge',
+                        damping=.001, armature=1e-5)
+    ring = scene.body('ring', joint='hinge', damping=.001, armature=1e-5)
+    scene.spur(pinion, teeth=PINION, phase=180. / PINION, **params)
     scene.ring(ring, teeth=RING, **params)
-    for body in (pinion, ring):
-        body.find('joint').attrib.update(damping='.001', armature='1e-5')
-    ET.SubElement(scene.model.section('actuator'), 'velocity', name='drive', joint='pinion_hinge',
-                  kv='.02', forcerange=f'{-TORQUE} {TORQUE}', ctrlrange=f'0 {SPEED}')
+    ET.SubElement(scene.model.section('actuator'), 'velocity', name='drive',
+                  joint='pinion_hinge', kv='.02',
+                  forcerange=f'{-TORQUE} {TORQUE}', ctrlrange=f'0 {SPEED}')
     return mujoco.MjModel.from_xml_string(scene.xml())
 
 
@@ -113,6 +113,7 @@ def run(out_dir: Path) -> dict:
         'peak_speed_rad_s': float(peak_speed), 'peak_motor_Nm': float(peak_torque),
         'peak_normal_load_N': peak_normal, 'max_contacts': int(max_contacts),
         'peak_constraints': peak_constraints, 'peak_arena_bytes': data.maxuse_arena,
-        'arena_bytes': model.narena, 'warnings': warnings, 'timestep_s': DT, 'simulated_s': float(data.time),
+        'arena_bytes': model.narena, 'warnings': warnings,
+        'timestep_s': DT, 'simulated_s': float(data.time),
         'mean_cpu_us_per_step': cpu * 1e6 / steps,
     }
