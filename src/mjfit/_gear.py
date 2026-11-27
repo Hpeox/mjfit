@@ -224,10 +224,8 @@ def _outline(d: dict, phase: float) -> np.ndarray:
     return np.asarray(pts)
 
 
-def _pieces(outline: np.ndarray, root_radius: float) -> list[np.ndarray]:
-    """Convex pieces: the hub polygon through every root-circle point, and one
-    piece per tooth between consecutive root points. Falls back to a fan
-    around the center if a tooth is not convex."""
+def _hub_and_teeth(outline: np.ndarray, root_radius: float):
+    """Split the CCW outline at root-circle points into a hub and tooth outlines."""
     on_root = np.abs(np.linalg.norm(outline, axis=1) - root_radius) < 1e-9 * max(root_radius, 1e-3)
     roots = np.flatnonzero(on_root)
     hub = outline[roots]
@@ -236,6 +234,14 @@ def _pieces(outline: np.ndarray, root_radius: float) -> list[np.ndarray]:
         run = outline[a:b + 1] if b > a else np.vstack([outline[a:], outline[:b + 1]])
         if len(run) > 2:
             teeth.append(run)
+    return hub, teeth
+
+
+def _pieces(outline: np.ndarray, root_radius: float) -> list[np.ndarray]:
+    """Convex pieces: the hub polygon through every root-circle point, and one
+    piece per tooth between consecutive root points. Falls back to a fan
+    around the center if a tooth is not convex."""
+    hub, teeth = _hub_and_teeth(outline, root_radius)
     if all(pg.is_convex(t) for t in teeth) and pg.is_convex(hub):
         return [hub] + teeth
     center = np.zeros(2)
