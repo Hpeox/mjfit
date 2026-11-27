@@ -1,0 +1,1028 @@
+{
+  "geometry": {
+    "passed": true,
+    "polygon_radial_error_m": 4e-06,
+    "measurement_tolerance_m": 3e-07,
+    "hull_tolerance_m": 5e-08,
+    "checks": {
+      "ring_axis_empty": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "ring_cavity_clear_at_tip_radius": {
+        "passed": true,
+        "point_m": [
+          0.07785,
+          0.0,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "ring_tooth_at_pitch_radius": {
+        "passed": true,
+        "point_m": [
+          0.081,
+          0.0,
+          0.0
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "ring_space_at_pitch_radius": {
+        "passed": true,
+        "point_m": [
+          0.08086296081997273,
+          0.004709731141748543,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "ring_wall_near_outer_radius": {
+        "passed": true,
+        "point_m": [
+          0.0921,
+          0.0,
+          0.0
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "ring_wall_outside_outer_radius": {
+        "passed": true,
+        "point_m": [
+          0.0924,
+          0.0,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "planet_tooth_at_pitch_radius": {
+        "passed": true,
+        "point_m": [
+          0.027,
+          0.0,
+          0.0
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "planet_space_at_pitch_radius": {
+        "passed": true,
+        "point_m": [
+          0.026589809331329615,
+          0.004688500797007119,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "planet_bore_axis_at_midplane": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "planet_bore_axis_at_upper_face": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          0.0039000000000000003
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "planet_bore_axis_at_lower_face": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          -0.0039000000000000003
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "shaft_axis_just_below_tip": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          0.011980000000000001
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "shaft_axis_above_tip": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          0.01202
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "shaft_axis_above_base": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          2e-05
+        ],
+        "expected_material": true,
+        "measured_material": true
+      },
+      "shaft_axis_below_base": {
+        "passed": true,
+        "point_m": [
+          0.0,
+          0.0,
+          -2e-05
+        ],
+        "expected_material": false,
+        "measured_material": false
+      },
+      "straight_bore": {
+        "passed": true,
+        "nominal_radius_m": 0.0051,
+        "min_radius_m": 0.0050999511718750005,
+        "max_radius_m": 0.0051021972656250004,
+        "allowed_radius_m": [
+          0.0050997,
+          0.0051043
+        ],
+        "z_m": 0.0
+      },
+      "upper_bore_chamfer": {
+        "passed": true,
+        "nominal_radius_m": 0.0054,
+        "min_radius_m": 0.005399951171875,
+        "max_radius_m": 0.005402294921875,
+        "allowed_radius_m": [
+          0.0053997,
+          0.0054043
+        ],
+        "z_m": 0.0037
+      },
+      "lower_bore_chamfer": {
+        "passed": true,
+        "nominal_radius_m": 0.0054,
+        "min_radius_m": 0.005399951171875,
+        "max_radius_m": 0.005402294921875,
+        "allowed_radius_m": [
+          0.0053997,
+          0.0054043
+        ],
+        "z_m": -0.0037
+      },
+      "straight_shaft": {
+        "passed": true,
+        "nominal_radius_m": 0.005,
+        "min_radius_m": 0.0049961425781249996,
+        "max_radius_m": 0.005000048828125001,
+        "allowed_radius_m": [
+          0.0049957000000000005,
+          0.0050003
+        ],
+        "z_m": 0.006
+      },
+      "shaft_tip_chamfer": {
+        "passed": true,
+        "nominal_radius_m": 0.0047,
+        "min_radius_m": 0.004696142578125,
+        "max_radius_m": 0.004699853515625,
+        "allowed_radius_m": [
+          0.004695700000000001,
+          0.0047003
+        ],
+        "z_m": 0.0117
+      },
+      "invalid_inputs": {
+        "passed": true,
+        "outcomes": [
+          {
+            "kind": "ring",
+            "parameters": {
+              "teeth": 54,
+              "module": 0.003,
+              "face_width": 0.008,
+              "rim": 0.0
+            },
+            "passed": true,
+            "error": "face_width, rim and density must be positive."
+          },
+          {
+            "kind": "spur",
+            "parameters": {
+              "teeth": 18,
+              "module": 0.003,
+              "face_width": 0.008,
+              "bore_diameter": 0.06
+            },
+            "passed": true,
+            "error": "The bore and its chamfer must fit inside the root polygon."
+          },
+          {
+            "kind": "spur",
+            "parameters": {
+              "teeth": 18,
+              "module": 0.003,
+              "face_width": 0.008,
+              "bore_diameter": 0.0102,
+              "bore_chamfer": 0.004
+            },
+            "passed": true,
+            "error": "Invalid bore diameter or chamfer depth for this face_width."
+          },
+          {
+            "kind": "shaft",
+            "parameters": {
+              "diameter": 0.01,
+              "length": 0.012,
+              "chamfer": 0.005
+            },
+            "passed": true,
+            "error": "chamfer must be nonnegative and smaller than length and shaft apothem."
+          }
+        ]
+      },
+      "straight_radial_fit": {
+        "passed": true,
+        "nominal_radial_clearance_m": 0.00010000000000000026,
+        "lower_bound_m": 9.990234374999962e-05,
+        "upper_bound_m": 0.0001060546875000009,
+        "allowed_radial_clearance_m": [
+          9.940000000000026e-05,
+          0.00010860000000000025
+        ]
+      },
+      "ring_mass": {
+        "passed": true,
+        "collision_geom_count": 648,
+        "mass_kg": 0.37407476974244747,
+        "mass_from_collision_solids_kg": 0.37407476975690845,
+        "principal_inertia_kg_m2": [
+          0.0028074351767509525,
+          0.0014057126564001815,
+          0.0014057126516070718
+        ],
+        "center_m": [
+          3.622946066477511e-19,
+          -1.534657310346958e-18,
+          -4.8105505069319135e-20
+        ]
+      },
+      "planet_mass": {
+        "passed": true,
+        "collision_geom_count": 124,
+        "mass_kg": 0.13211455301250888,
+        "mass_from_collision_solids_kg": 0.1321145529017264,
+        "principal_inertia_kg_m2": [
+          5.028504049610061e-05,
+          2.584627634059134e-05,
+          2.5846276180501343e-05
+        ],
+        "center_m": [
+          -3.590357304675563e-19,
+          3.3339032114844514e-19,
+          -4.3286331686833983e-20
+        ]
+      },
+      "shaft_mass": {
+        "passed": true,
+        "collision_geom_count": 1,
+        "mass_kg": 0.007301247815387001,
+        "mass_from_collision_solids_kg": 0.007301247815283893,
+        "principal_inertia_kg_m2": [
+          1.3205148356925323e-07,
+          1.3205148362383347e-07,
+          9.07212657261408e-08
+        ],
+        "center_m": [
+          1.601698991628532e-11,
+          -1.2513128540725432e-19,
+          0.005966384978506429
+        ]
+      },
+      "body_joints": {
+        "passed": true,
+        "joint_counts": {
+          "ring": 1,
+          "planet": 1,
+          "shaft": 0
+        },
+        "nv": 7
+      }
+    }
+  },
+  "planet_aligned": {
+    "passed": true,
+    "checks": {
+      "seat_support": true,
+      "journal_engaged": true,
+      "both_meshes_in_phase": true,
+      "full_tooth_overlap": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "planet_aligned.csv",
+    "timestep_s": 0.0005,
+    "steps": 1800,
+    "sim_s": 0.8999999999999563,
+    "cpu_us_per_step": 177.23942055555472,
+    "peak_contacts": 424,
+    "peak_constraints": 1696,
+    "peak_arena_bytes": 879956,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.277317631167916e-05,
+    "pre_correction": null,
+    "final": {
+      "t_s": 0.8995,
+      "x_m": 0.0540000185421823,
+      "y_m": -5.93169626444866e-10,
+      "z_m": 0.004000000184152505,
+      "yaw_rad": 0.17453299232433017,
+      "tilt_rad": 0.0,
+      "depth_m": 0.011999999815847495,
+      "lateral_m": 1.8551667708874485e-08,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.17453292519943295,
+      "fx_N": -9.271068690565116e-06,
+      "fy_N": 2.965817139464548e-07,
+      "fz_N": -0.48000029464453725,
+      "tx_Nm": -1.0265503342854983e-12,
+      "ty_Nm": 3.6438352860499266e-12,
+      "tz_Nm": -9.397342154132653e-09,
+      "ncon": 424,
+      "nefc": 1696,
+      "penetration_m": 5.845543617960688e-12,
+      "seat_N": 0.4800002946437424,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.0,
+      "sun_phase_rad": 1.6036944288089217e-06,
+      "ring_phase_rad": 8.128018680331195e-07
+    }
+  },
+  "planet_correct": {
+    "passed": true,
+    "checks": {
+      "seat_support": true,
+      "journal_engaged": true,
+      "both_meshes_in_phase": true,
+      "full_tooth_overlap": true,
+      "initial_tooth_block": true,
+      "both_faces_obstruct_entry": true,
+      "unloaded_before_turn": true,
+      "rotation_reached": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "planet_correct.csv",
+    "timestep_s": 0.0005,
+    "steps": 4800,
+    "sim_s": 2.399999999999969,
+    "cpu_us_per_step": 163.3314706250036,
+    "peak_contacts": 424,
+    "peak_constraints": 1696,
+    "peak_arena_bytes": 879956,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 9.744206263056821e-06,
+    "pre_correction": {
+      "t_s": 0.89,
+      "x_m": 0.05399999999243651,
+      "y_m": 3.9109440243156337e-13,
+      "z_m": 0.012000000318002167,
+      "yaw_rad": 1.5894606885865907e-15,
+      "tilt_rad": 0.0,
+      "depth_m": 0.003999999681997834,
+      "lateral_m": 7.573596140457965e-12,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": 3.782453949893943e-09,
+      "fy_N": -2.759798109447511e-10,
+      "fz_N": -0.55,
+      "tx_Nm": -1.0215137256710256e-10,
+      "ty_Nm": 9.326271852143142e-09,
+      "tz_Nm": -2.2217159779607974e-16,
+      "ncon": 112,
+      "nefc": 448,
+      "penetration_m": 1.1574053000729128e-10,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.26154274739324296,
+      "ring_N": 0.28845725267377403,
+      "sun_phase_rad": 3.1415926533290914,
+      "ring_phase_rad": 3.141592653329035
+    },
+    "final": {
+      "t_s": 2.3995,
+      "x_m": 0.05400001197493379,
+      "y_m": -5.877311138474826e-10,
+      "z_m": 0.004000000184152135,
+      "yaw_rad": 0.1745329566909167,
+      "tilt_rad": 0.0,
+      "depth_m": 0.011999999815847866,
+      "lateral_m": 1.1989348067358402e-08,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.17453292519943295,
+      "fx_N": -5.987446542602729e-06,
+      "fy_N": 2.938840248581142e-07,
+      "fz_N": -0.4800002946473231,
+      "tx_Nm": -4.871811841972504e-12,
+      "ty_Nm": 5.4214932091166855e-12,
+      "tz_Nm": -4.408740363681625e-09,
+      "ncon": 424,
+      "nefc": 1696,
+      "penetration_m": 5.844416827038559e-12,
+      "seat_N": 0.48000029464136773,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.0,
+      "sun_phase_rad": 9.58667357053855e-07,
+      "ring_phase_rad": 1.7502605187402764e-07
+    }
+  },
+  "planet_correct_half": {
+    "passed": true,
+    "checks": {
+      "seat_support": true,
+      "journal_engaged": true,
+      "both_meshes_in_phase": true,
+      "full_tooth_overlap": true,
+      "initial_tooth_block": true,
+      "both_faces_obstruct_entry": true,
+      "unloaded_before_turn": true,
+      "rotation_reached": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "planet_correct_half.csv",
+    "timestep_s": 0.00025,
+    "steps": 9600,
+    "sim_s": 2.4000000000000297,
+    "cpu_us_per_step": 163.70603947916433,
+    "peak_contacts": 424,
+    "peak_constraints": 1696,
+    "peak_arena_bytes": 879956,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.3564190964633662e-05,
+    "pre_correction": {
+      "t_s": 0.89,
+      "x_m": 0.05400000461252409,
+      "y_m": -1.882122534329303e-09,
+      "z_m": 0.012000000318002822,
+      "yaw_rad": -1.288203787759941e-07,
+      "tilt_rad": 2.580956827951785e-08,
+      "depth_m": 0.003999999681997178,
+      "lateral_m": 4.981743041550673e-09,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": -2.306241084105827e-06,
+      "fy_N": 9.410520980047072e-07,
+      "fz_N": -0.55,
+      "tx_Nm": -1.1386377828089267e-10,
+      "ty_Nm": 9.32599936947328e-09,
+      "tz_Nm": 1.8034857769060292e-08,
+      "ncon": 112,
+      "nefc": 448,
+      "penetration_m": 1.1573285559063355e-10,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.26154299749422183,
+      "ring_N": 0.288457002522026,
+      "sun_phase_rad": 3.1415915895712274,
+      "ring_phase_rad": 3.141589080074726
+    },
+    "final": {
+      "t_s": 2.39975,
+      "x_m": 0.054000004766886316,
+      "y_m": 8.77826388459944e-09,
+      "z_m": 0.004000000184152598,
+      "yaw_rad": 0.17453287442300258,
+      "tilt_rad": 0.0,
+      "depth_m": 0.011999999815847403,
+      "lateral_m": 9.989050103965984e-09,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.17453292519943295,
+      "fx_N": -2.3834355064368053e-06,
+      "fy_N": -4.38912127653005e-06,
+      "fz_N": -0.48000029464376154,
+      "tx_Nm": -1.460213657453897e-12,
+      "ty_Nm": 4.057086601752077e-12,
+      "tz_Nm": 7.1085918223756805e-09,
+      "ncon": 424,
+      "nefc": 1696,
+      "penetration_m": 5.843916289825005e-12,
+      "seat_N": 0.4800002946444517,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.0,
+      "sun_phase_rad": 6.76615114514334e-06,
+      "ring_phase_rad": 4.938199659854092e-06
+    }
+  },
+  "planet_locked": {
+    "passed": true,
+    "checks": {
+      "arrest_above_seat": true,
+      "loaded_obstruction": true,
+      "initial_tooth_block": true,
+      "obstruction_changes_mesh": true,
+      "unloaded_before_turn": true,
+      "rotation_reached": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "planet_locked.csv",
+    "timestep_s": 0.0005,
+    "steps": 4800,
+    "sim_s": 2.399999999999969,
+    "cpu_us_per_step": 114.29099583332908,
+    "peak_contacts": 93,
+    "peak_constraints": 372,
+    "peak_arena_bytes": 194124,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.6795690884089563e-05,
+    "pre_correction": {
+      "t_s": 0.89,
+      "x_m": 0.05400854913226849,
+      "y_m": 9.789863785913929e-08,
+      "z_m": 0.011936686913526198,
+      "yaw_rad": -8.391361991835502e-06,
+      "tilt_rad": 0.002637576930625523,
+      "depth_m": 0.004063313086473803,
+      "lateral_m": 8.549692783220624e-06,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": -0.004271677417049743,
+      "fy_N": -4.893291045660345e-05,
+      "fz_N": -0.55,
+      "tx_Nm": -3.1222481854616524e-08,
+      "ty_Nm": -0.01318788616588751,
+      "tz_Nm": 1.1742481672191118e-06,
+      "ncon": 1,
+      "nefc": 4,
+      "penetration_m": 2.835978715753921e-09,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.5500093504986819,
+      "ring_N": 0.0,
+      "sun_phase_rad": 3.1413763536464288,
+      "ring_phase_rad": 8.57890883416701e-05
+    },
+    "final": {
+      "t_s": 2.3995,
+      "x_m": 0.05399235434777244,
+      "y_m": -8.819932138738907e-07,
+      "z_m": 0.011943963828578937,
+      "yaw_rad": 0.17332425125673476,
+      "tilt_rad": 0.002481492255643005,
+      "depth_m": 0.004056036171421064,
+      "lateral_m": 7.696356931306577e-06,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.17453292519943295,
+      "fx_N": 0.0038221968818778385,
+      "fy_N": 0.00044507471357744063,
+      "fz_N": -0.55,
+      "tx_Nm": 0.0021471450878523665,
+      "ty_Nm": 0.012220265554205275,
+      "tz_Nm": 0.00016921607125179478,
+      "ncon": 4,
+      "nefc": 16,
+      "penetration_m": 7.097943118677967e-10,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.5500077913000053,
+      "sun_phase_rad": 0.0211680522289015,
+      "ring_phase_rad": 3.119248443881556
+    }
+  },
+  "planet_locked_half": {
+    "passed": true,
+    "checks": {
+      "arrest_above_seat": true,
+      "loaded_obstruction": true,
+      "initial_tooth_block": true,
+      "obstruction_changes_mesh": true,
+      "unloaded_before_turn": true,
+      "rotation_reached": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "planet_locked_half.csv",
+    "timestep_s": 0.00025,
+    "steps": 9600,
+    "sim_s": 2.4000000000000297,
+    "cpu_us_per_step": 113.63787624999954,
+    "peak_contacts": 93,
+    "peak_constraints": 372,
+    "peak_arena_bytes": 194124,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.6037480506324e-05,
+    "pre_correction": {
+      "t_s": 0.89,
+      "x_m": 0.05400867559659168,
+      "y_m": 1.065894794618494e-07,
+      "z_m": 0.011936687439841246,
+      "yaw_rad": -9.136295784553512e-06,
+      "tilt_rad": 0.002637541100963334,
+      "depth_m": 0.004063312560158754,
+      "lateral_m": 8.676251352898635e-06,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": -0.00433484486149375,
+      "fy_N": -5.327687467792823e-05,
+      "fz_N": -0.55,
+      "tx_Nm": -3.399584079238111e-08,
+      "ty_Nm": -0.013187707049806109,
+      "tz_Nm": 1.278490739549631e-06,
+      "ncon": 1,
+      "nefc": 4,
+      "penetration_m": 2.8359617779139016e-09,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.5500095199868127,
+      "ring_N": 0.0,
+      "sun_phase_rad": 3.141357152027247,
+      "ring_phase_rad": 9.340508570065964e-05
+    },
+    "final": {
+      "t_s": 2.39975,
+      "x_m": 0.053992170727978774,
+      "y_m": -9.061392955242372e-07,
+      "z_m": 0.011943964551835325,
+      "yaw_rad": 0.17334946715982358,
+      "tilt_rad": 0.002481440037663348,
+      "depth_m": 0.004056035448164675,
+      "lateral_m": 7.881534673224696e-06,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.17453292519943295,
+      "fx_N": 0.003913983276865007,
+      "fy_N": 0.00045704467144244877,
+      "fz_N": -0.55,
+      "tx_Nm": 0.0021472539768806463,
+      "ty_Nm": 0.01221998131513886,
+      "tz_Nm": 0.00016568755820410027,
+      "ncon": 4,
+      "nefc": 16,
+      "penetration_m": 7.09776924734397e-10,
+      "seat_N": 0.0,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.5500080190167027,
+      "sun_phase_rad": 0.020698064251320147,
+      "ring_phase_rad": 3.1196862284151763
+    }
+  },
+  "shaft_aligned": {
+    "passed": true,
+    "checks": {
+      "seat_support": true,
+      "journal_engaged": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "shaft_aligned.csv",
+    "timestep_s": 0.0005,
+    "steps": 1800,
+    "sim_s": 0.8999999999999563,
+    "cpu_us_per_step": 149.54808722222367,
+    "peak_contacts": 424,
+    "peak_constraints": 1696,
+    "peak_arena_bytes": 879956,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.2773922474573467e-05,
+    "pre_correction": null,
+    "final": {
+      "t_s": 0.8995,
+      "x_m": -6.970141566147072e-10,
+      "y_m": -1.7838585241564947e-10,
+      "z_m": 0.004000000184152428,
+      "yaw_rad": -3.1780358105833145e-13,
+      "tilt_rad": 0.0,
+      "depth_m": 0.011999999815847573,
+      "lateral_m": 7.194791497071819e-10,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": 3.4850873227306224e-07,
+      "fy_N": 8.919200306187259e-08,
+      "fz_N": -0.48000029464506,
+      "tx_Nm": 4.485861745521459e-12,
+      "ty_Nm": 1.7713838984051064e-12,
+      "tz_Nm": 4.451776871357739e-14,
+      "ncon": 424,
+      "nefc": 1696,
+      "penetration_m": 5.84528566788164e-12,
+      "seat_N": 0.48000029464325994,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.0
+    }
+  },
+  "shaft_chamfer": {
+    "passed": true,
+    "checks": {
+      "seat_support": true,
+      "journal_engaged": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "shaft_chamfer.csv",
+    "timestep_s": 0.0005,
+    "steps": 1800,
+    "sim_s": 0.8999999999999563,
+    "cpu_us_per_step": 180.88137277777867,
+    "peak_contacts": 428,
+    "peak_constraints": 1712,
+    "peak_arena_bytes": 888244,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.0032035613644591e-05,
+    "pre_correction": null,
+    "final": {
+      "t_s": 0.8995,
+      "x_m": 0.00010028380551579013,
+      "y_m": -1.8551415684125838e-10,
+      "z_m": 0.0039987778172143685,
+      "yaw_rad": 1.1500035165328181e-07,
+      "tilt_rad": 0.0,
+      "depth_m": 0.012001222182785633,
+      "lateral_m": 0.00010028380551596171,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": 0.2266932875176462,
+      "fy_N": 2.0899785789656692e-08,
+      "fz_N": -0.47290706731281223,
+      "tx_Nm": 1.1174242272288377e-08,
+      "ty_Nm": -1.0086433426627943e-07,
+      "tz_Nm": 1.3465534509228915e-09,
+      "ncon": 424,
+      "nefc": 1696,
+      "penetration_m": 1.2224838851964092e-06,
+      "seat_N": 0.5584381897500845,
+      "shaft_N": 0.0,
+      "sun_N": 0.0,
+      "ring_N": 0.0
+    }
+  },
+  "shaft_large": {
+    "passed": true,
+    "checks": {
+      "arrest_above_seat": true,
+      "loaded_obstruction": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "shaft_large.csv",
+    "timestep_s": 0.0005,
+    "steps": 1800,
+    "sim_s": 0.8999999999999563,
+    "cpu_us_per_step": 152.61792888888982,
+    "peak_contacts": 424,
+    "peak_constraints": 1696,
+    "peak_arena_bytes": 879956,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.13211455301250888,
+    "peak_penetration_m": 1.0846350271120632e-05,
+    "pre_correction": null,
+    "final": {
+      "t_s": 0.8995,
+      "x_m": 4.7678093846262205e-08,
+      "y_m": -2.1352611601725538e-07,
+      "z_m": 0.015499890847567843,
+      "yaw_rad": 2.3104466627399594e-05,
+      "tilt_rad": 2.1940774564223758e-05,
+      "depth_m": 0.0005001091524321575,
+      "lateral_m": 2.1878437525158736e-07,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": -2.3064300857881778e-05,
+      "fy_N": 0.00010332361953812677,
+      "fz_N": -0.55,
+      "tx_Nm": -0.0001090346046387456,
+      "ty_Nm": 1.923006031937734e-06,
+      "tz_Nm": -3.2324406332257073e-06,
+      "ncon": 5,
+      "nefc": 20,
+      "penetration_m": 1.4666727754172881e-09,
+      "seat_N": 0.0,
+      "shaft_N": 0.7804173231913301,
+      "sun_N": 0.0,
+      "ring_N": 0.0
+    }
+  },
+  "shaft_sharp": {
+    "passed": true,
+    "checks": {
+      "arrest_above_seat": true,
+      "loaded_obstruction": true,
+      "initial_separation": true,
+      "finite": true,
+      "warning_free": true,
+      "penetration_below_20um": true
+    },
+    "trace": "shaft_sharp.csv",
+    "timestep_s": 0.0005,
+    "steps": 1800,
+    "sim_s": 0.8999999999999563,
+    "cpu_us_per_step": 28.90199055555801,
+    "peak_contacts": 182,
+    "peak_constraints": 728,
+    "peak_arena_bytes": 378532,
+    "arena_bytes": 13631488,
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_ncon": 0,
+    "mass_kg": 0.132208085148193,
+    "peak_penetration_m": 1.4478581541724558e-05,
+    "pre_correction": null,
+    "final": {
+      "t_s": 0.8995,
+      "x_m": 0.0004675316956776844,
+      "y_m": -4.360087245959694e-09,
+      "z_m": 0.01599975653467708,
+      "yaw_rad": -6.800671749322231e-06,
+      "tilt_rad": 0.00018099491253726507,
+      "depth_m": 2.434653229195505e-07,
+      "lateral_m": 0.00046753169569801496,
+      "z_ref_m": 0.0037,
+      "yaw_ref_rad": 0.0,
+      "fx_N": 0.041229925768832526,
+      "fy_N": 2.174384462396625e-06,
+      "fz_N": -0.55,
+      "tx_Nm": -3.0409395035586992e-09,
+      "ty_Nm": -0.0009049711468869519,
+      "tz_Nm": 9.505426037684846e-07,
+      "ncon": 10,
+      "nefc": 40,
+      "penetration_m": 3.136610502579851e-10,
+      "seat_N": 0.0,
+      "shaft_N": 0.5499925286152644,
+      "sun_N": 0.0,
+      "ring_N": 0.0
+    }
+  },
+  "transmission": {
+    "passed": true,
+    "checks": {
+      "same_direction_ratio": true,
+      "loaded_tooth_cycles": true,
+      "no_tooth_skip": true,
+      "bounded_speed": true,
+      "limited_penetration": true,
+      "no_warnings": true
+    },
+    "expected_ratio": 0.3333333333333333,
+    "measured_ratio": 0.33332483443698024,
+    "relative_ratio_error": 2.549668905926783e-05,
+    "relative_ratio_tolerance": 0.005,
+    "stable_window_s": [
+      0.5,
+      2.0
+    ],
+    "delta_pinion_rad": 8.52617584350842,
+    "delta_ring_rad": 2.8419861514180247,
+    "full_tooth_cycles": 24,
+    "loaded_full_cycles": 24,
+    "loaded_step_fraction": 0.44466666666666665,
+    "max_abs_phase_error_rad": 0.0023012182816748395,
+    "backlash_rad": 0.00465421133865155,
+    "max_penetration_m": 1.1499277636226485e-05,
+    "penetration_limit_m": 3.769911184307756e-05,
+    "peak_speed_rad_s": 5.714023143975925,
+    "peak_motor_Nm": 0.01709742992973555,
+    "peak_normal_load_N": 1.3719588391948403,
+    "max_contacts": 6,
+    "peak_constraints": 6,
+    "peak_arena_bytes": 31456,
+    "arena_bytes": 13631488,
+    "warnings": 0,
+    "timestep_s": 0.0005,
+    "simulated_s": 1.9999999999998352,
+    "mean_cpu_us_per_step": 30.083801500000146
+  }
+}

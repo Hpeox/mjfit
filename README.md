@@ -25,6 +25,28 @@ edge, and MuJoCo collides every piece natively.
 - **Procedural.** Outlines, islands, and dimensions are parameters, so one training run
   can hold thousands of different assemblies ([sampling](#many-assemblies-for-training)).
 
+## Planetary assembly
+
+This branch adds internal gears, bored external gears and chamfered journals with
+optional seating shoulders. Each part can be fixed, hinged or free. The CPU
+validation measures contact-driven transmission and seats a free planet between
+two fixed gears on its journal.
+
+From this checkout, create the project venv once and run the complete headless matrix:
+
+```bash
+python3.12 -m venv ../.venv
+../.venv/bin/python -m pip install --no-cache-dir -r requirements-assembly.txt -e '.[test]'
+../.venv/bin/python -m examples.assembly.run
+```
+
+With the supplied environment, only the last command is needed. Outputs go to
+`artifacts/assembly/`. The [assembly guide](docs/ASSEMBLY_GUIDE.md) describes the
+Python API, example dimensions and the venv bootstrap used on this host.
+[Examples](examples/README.md) lists entry points. The [validation report](docs/VALIDATION_REPORT.md)
+links measured traces and regression results. See [upstream provenance](docs/UPSTREAM.md)
+for the PR decisions and [project progress](PROGRESS.md) for the handoff.
+
 ## Install
 
 ```bash
